@@ -33,8 +33,8 @@ public class Calcular {
     public void setUp() {
         var options = new BaseOptions()
                 .amend("platformName", "Android")
-                .amend("appium:platformVersion", "12.0")
-                .amend("appium:deviceName", "Android GoogleAPI Emulator")
+                .amend("appium:platformVersion", "9.0")
+                .amend("appium:deviceName", "Samsung Galaxy S9 FHD GoogleAPI Emulator")
                 .amend("appium:deviceOrientation", "portrait")
                 .amend("appium:app", "storage:filename=Calculator_8.6.1 (625857114)_APKPure.apk")
                 .amend("appium:appPackage", "com.google.android.calculator")
@@ -55,16 +55,14 @@ public class Calcular {
         Thread.sleep(10000);
     }
 
-    @Dado("que acesso a calculadora")
+    @Dado("que acesso a Calculadora")
     public void que_acesso_a_calculadora() {
 
     }
 
     @E("faco a {string} de {int} e {int}")
     public void faco_a_de_e(String operacao, Integer num1, Integer num2) {
-        for (char digito : num1.toString().toCharArray()) {
-            driver.findElement(AppiumBy.accessibilityId(String.valueOf(digito))).click();
-        }
+        driver.findElement(AppiumBy.accessibilityId(String.valueOf(num1))).click();
 
         switch (operacao) {
             case "somar":
@@ -83,9 +81,8 @@ public class Calcular {
                 throw new IllegalArgumentException("Operacao desconhecida: " + operacao);
         }
 
-        for (char digito : num2.toString().toCharArray()) {
-            driver.findElement(AppiumBy.accessibilityId(String.valueOf(digito))).click();
-        }
+        driver.findElement(AppiumBy.accessibilityId(String.valueOf(num2))).click();
+
     }
 
     @Quando("clico no botao igual")
@@ -93,9 +90,10 @@ public class Calcular {
         driver.findElement(AppiumBy.accessibilityId("equals")).click();
     }
 
-    @Entao("verifico o resultado {int}")
-    public void verifico_o_resultado(Integer int1) {
-        String resultado = driver.findElement(AppiumBy.id("com.google.android.calculator:id/result_final")).getText();
-        assertEquals(int1.toString(), resultado);
+    @Entao("verifico o {int}")
+    public void verifico_o_resultado(Integer resultado) {
+        String resultadoCalculado = driver.findElement(AppiumBy.id("com.google.android.calculator:id/result_final")).getText();
+        assertEquals(String.valueOf(resultado), resultadoCalculado);
     }
+
 }
